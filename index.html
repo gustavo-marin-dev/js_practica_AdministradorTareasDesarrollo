@@ -3,100 +3,133 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Administrador de Tareas</title>
-    <link rel="stylesheet" href="dist/output.css" />
+    <title>Task Manager</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body class="bg-gray-100">
-    <h1 class="text-5xl font-black text-center mt-10">
-      Administrador de
-      <span class="text-blue-600">Tareas</span>
-    </h1>
 
-    <div class="container mx-auto mt-10 md:flex">
-      <!-- Formulario -->
-      <div class="md:w-1/2 p-5">
-        <h2 class="text-3xl font-black text-center">Nueva Tarea</h2>
+  <body class="bg-slate-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-slate-900 text-white shadow-lg">
+      <div class="container mx-auto px-6 py-6">
+        <h1 class="text-4xl font-black text-center">
+          Task <span class="text-indigo-400">Manager</span>
+        </h1>
+      </div>
+    </header>
 
-        <form
-          id="formulario-tarea"
-          class="bg-white shadow-md rounded-lg p-5 mt-5"
-        >
-          <div class="mb-5">
-            <label class="font-bold block"> Nombre de la tarea </label>
+    <main class="container mx-auto px-6 py-10">
+      <!-- Estadísticas -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="bg-white rounded-xl shadow p-6">
+          <p class="text-slate-500 text-sm uppercase">Pendientes</p>
+          <h2 id="pendietes" class="text-4xl font-black text-yellow-500">0</h2>
+        </div>
 
+        <div class="bg-white rounded-xl shadow p-6">
+          <p class="text-slate-500 text-sm uppercase">En Progreso</p>
+          <h2 id="enProceso" class="text-4xl font-black text-blue-500">0</h2>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-6">
+          <p class="text-slate-500 text-sm uppercase">Completadas</p>
+          <h2 id="completadas" class="text-4xl font-black text-green-500">0</h2>
+        </div>
+      </section>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Formulario -->
+        <section class="lg:col-span-1">
+          <div class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold mb-6">Nueva Tarea</h2>
+
+            <form id="formulario-tarea">
+              <div class="mb-4">
+                <label class="block font-semibold mb-2"> Título </label>
+
+                <input
+                  name="titulo"
+                  type="text"
+                  id="titulo"
+                  placeholder="Ej: Crear API REST"
+                  class="w-full border border-slate-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div class="mb-4">
+                <label class="block font-semibold mb-2"> Descripción </label>
+
+                <textarea
+                  name="descripcion"
+                  id="descripcion"
+                  rows="4"
+                  placeholder="Describe la tarea..."
+                  class="w-full border border-slate-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                ></textarea>
+              </div>
+
+              <div class="mb-4">
+                <label class="block font-semibold mb-2"> Prioridad </label>
+
+                <select
+                  name="prioridad"
+                  id="prioridad"
+                  class="w-full border border-slate-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="">Seleccione</option>
+                  <option>Alta</option>
+                  <option>Media</option>
+                  <option>Baja</option>
+                </select>
+              </div>
+
+              <div class="mb-6">
+                <label class="block font-semibold mb-2"> Fecha límite </label>
+
+                <input
+                  name="fecha"
+                  type="date"
+                  id="fecha"
+                  class="w-full border border-slate-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg transition"
+              >
+                Guardar Tarea
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Lista de tareas -->
+        <section class="lg:col-span-2">
+          <!-- Barra superior -->
+          <div class="flex flex-col md:flex-row gap-4 justify-between mb-6">
             <input
               type="text"
-              id="tarea"
-              name="tarea"
-              class="border w-full p-2 rounded mt-2"
+              placeholder="Buscar tarea..."
+              class="bg-white border border-slate-300 rounded-lg p-3 w-full"
             />
-          </div>
-
-          <div class="mb-5">
-            <label class="font-bold block"> Responsable </label>
-
-            <input
-              type="text"
-              id="responsable"
-              name="responsable"
-              class="border w-full p-2 rounded mt-2"
-            />
-          </div>
-
-          <div class="mb-5">
-            <label class="font-bold block"> Prioridad </label>
-
-            <select
-              id="prioridad"
-              name="prioridad"
-              class="border w-full p-2 rounded mt-2"
-            >
-              <option value="">Seleccione</option>
-              <option>Alta</option>
-              <option>Media</option>
-              <option>Baja</option>
+            <select id="filtro" class="bg-white border border-slate-300 rounded-lg p-3">
+              <option>Todas</option>
+              <option>Pendientes</option>
+              <option>En Progreso</option>
+              <option>Completadas</option>
             </select>
           </div>
-
-          <div class="mb-5">
-            <label class="font-bold block"> Fecha Límite </label>
-
-            <input
-              type="date"
-              id="fecha"
-              name="fecha"
-              class="border w-full p-2 rounded mt-2"
-            />
+          <!-- -------------------------------------TAREAS------------------------------------- -->
+          <!-- Tarjeta 1 -->
+          <div id="tarjetaTareas">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-5">
+              <p class="text-xl mt-5 mb-10 text-center">No Hay Tareas Creadas</p>
+            </div>
           </div>
-
-          <div class="mb-5">
-            <label class="font-bold block"> Descripción </label>
-
-            <textarea
-              id="descripcion"
-              name="descripcion"
-              class="border w-full p-2 rounded mt-2"
-            ></textarea>
-          </div>
-
-          <input
-            type="submit"
-            value="Agregar Tarea"
-            class="bg-blue-600 hover:bg-blue-700 text-white font-bold w-full p-3 rounded cursor-pointer"
-          />
-        </form>
+        </section>
       </div>
-
-      <!-- Listado -->
-      <div class="md:w-1/2 p-5">
-        <h2 class="text-3xl font-black text-center">Tareas Registradas</h2>
-
-        <div id="tareas" class="mt-10">
-          <p class="text-center text-xl">No hay tareas registradas</p>
-        </div>
-      </div>
-    </div>
-
+    </main>
     <script src="js/app.js"></script>
   </body>
 </html>
